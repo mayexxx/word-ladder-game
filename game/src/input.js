@@ -1,0 +1,1 @@
+export function bindInput(handler){document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(/^[a-z]$/i.test(e.key)||e.key==='Backspace'||e.key==='Enter'){e.preventDefault();handler(e.key);}});document.addEventListener('click',e=>{const key=e.target.closest('[data-key]');if(key)handler(key.dataset.key);});}

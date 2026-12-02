@@ -1,0 +1,2 @@
+import { WORDS } from './words.js';
+export function bfs(start,target) { start=start.toLowerCase(); target=target.toLowerCase(); const all=new Set(WORDS); if(!all.has(start)||!all.has(target)) return null; const queue=[start], prev=new Map([[start,null]]); for(let i=0;i<queue.length;i++){const w=queue[i]; if(w===target){const p=[]; for(let x=w;x!==null;x=prev.get(x)) p.push(x); return p.reverse();} for(let j=0;j<4;j++) for(const c of 'abcdefghijklmnopqrstuvwxyz'){const n=w.slice(0,j)+c+w.slice(j+1); if(all.has(n)&&!prev.has(n)){prev.set(n,w);queue.push(n);}}} return null; }
